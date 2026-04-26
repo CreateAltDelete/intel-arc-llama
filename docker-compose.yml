@@ -1,0 +1,18 @@
+services:
+
+  llama-sycl:
+    build: .
+    container_name: llama-sycl
+    ports:
+      - "8080:8080"
+    devices:
+      - /dev/dri:/dev/dri
+    volumes:
+      - ./models:/models # Mount your local models folder here
+    command: >
+      -m /models/${MODEL_NAME:-your_model_here.gguf} # Path to the model file
+      --host 0.0.0.0 # Bind to all interfaces to expose API outside container
+      -c ${CTX_SIZE:-16384} # Context window size (lower this to save VRAM)
+      -ngl ${GPU_LAYERS:-99} # Number of layers to offload to GPU VRAM (99 = all)
+      -fa off # Disable Flash Attention (improves stability on some Intel Arc setups)
+    restart: unless-stopped
