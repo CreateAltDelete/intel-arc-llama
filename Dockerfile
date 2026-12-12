@@ -1,5 +1,5 @@
-# 25.10 ships with Arc drivers
-FROM ubuntu:25.10
+# 26.04 LTS ships with Arc drivers
+FROM ubuntu:26.04
 
 ENV DEBIAN_FRONTEND=noninteractive
 
@@ -17,7 +17,7 @@ RUN apt-get update && apt-get install -y software-properties-common wget gnupg2 
 
 RUN apt-get update && apt-get install -y \
     libze-intel-gpu1 libze1 intel-metrics-discovery intel-opencl-icd clinfo intel-gsc libze-dev intel-ocloc \
-    intel-cpp-essentials cmake pkg-config build-essential libssl-dev git \
+    intel-cpp-essentials intel-oneapi-dnnl intel-oneapi-dnnl-devel cmake pkg-config build-essential libssl-dev git \
     && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /app

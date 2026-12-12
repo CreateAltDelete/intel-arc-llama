@@ -15,8 +15,8 @@ Getting Llama.cpp to run on Intel Arc GPUs is a nightmare. If you've spent days 
 
 This project simplifies the stack into a clean Docker container:
 
-1. **Ubuntu 25.10 Base Image:** We use Ubuntu 25.10 because it **ships with the latest Intel Arc drivers out-of-the-box**. This eliminates the need to install kernel and user-space drivers for newer GPUs.
-2. **Minimal OneAPI Toolkit:** Instead of installing the bloated 25GB toolkit, this Dockerfile installs `intel-cpp-essentials`. This provides exactly what is needed (the `icx`/`icpx` compilers) to build Llama.cpp with SYCL support, without the extra baggage.
+1. **Ubuntu 26.04 LTS Base Image:** We use Ubuntu 26.04 LTS because it **ships with the latest Intel Arc drivers out-of-the-box**. This eliminates the need to install kernel and user-space drivers for newer GPUs.
+2. **Minimal OneAPI Toolkit:** Instead of installing the bloated 25GB toolkit, this Dockerfile installs `intel-cpp-essentials`, `intel-oneapi-dnnl`, and `intel-oneapi-dnnl-devel`. This provides what is needed (the `icx`/`icpx` compilers and oneDNN) to build Llama.cpp with SYCL support, without the extra baggage.
 3. **Intel Compute Runtimes (Level Zero / OpenCL):** SYCL acts as a high-level programming model, but it relies on lower-level APIs to talk to the hardware. We install `libze1` (Level Zero) and `intel-opencl-icd` (OpenCL) to facilitate this connection.
 4. **Device Passthrough (`/dev/dri`):** In Docker, mapping `/dev/dri` (Direct Rendering Infrastructure) into the container allows it to utilize the host machine's GPU hardware.
 
@@ -26,7 +26,7 @@ This project simplifies the stack into a clean Docker container:
 
 To use this container, your host machine **must** be able to recognize the GPU and expose it via `/dev/dri`.
 
-**If you are using Ubuntu 25.10 or newer:**
+**If you are using Ubuntu 26.04 LTS or newer:**
 You are largely good to go. The native kernel supports the Intel Arc B50/B60 `xe` driver out of the box. Just ensure your user has permission to access the GPU:
 ```bash
 sudo usermod -aG render $USER
@@ -49,8 +49,8 @@ sudo usermod -aG video $USER
 
 1. **Clone the repository:**
    ```bash
-   git clone https://github.com/create-atl-delete/llama-sycl.git
-   cd llama-sycl
+   git clone https://github.com/CreateAltDelete/intel-arc-llama.git
+   cd intel-arc-llama
    ```
 
 2. **Add a Model:**

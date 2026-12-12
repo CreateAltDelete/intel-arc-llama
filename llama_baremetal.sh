@@ -1,7 +1,7 @@
 #!/bin/bash
 
 # ==============================================================================
-# Llama.cpp SYCL Bare-Metal Setup for Intel Arc Battlemage (Ubuntu 25.10)
+# Llama.cpp SYCL Bare-Metal Setup for Intel Arc Battlemage (Ubuntu 26.04 LTS)
 # ==============================================================================
 
 set -e
@@ -15,10 +15,10 @@ ACTUAL_USER=${SUDO_USER:-$USER}
 USER_HOME=$(eval echo ~$ACTUAL_USER)
 LLAMA_DIR="$USER_HOME/llama.cpp"
 
-echo "Starting bare-metal SYCL setup for user: $ACTUAL_USER on Ubuntu 25.10"
+echo "Starting bare-metal SYCL setup for user: $ACTUAL_USER on Ubuntu 26.04 LTS"
 
-# Note: HWE kernel installation is removed. Ubuntu 25.10 ships with Linux 
-# Kernel 6.17 natively, providing out-of-the-box support for the B50 'xe' driver.
+# Note: HWE kernel installation is removed. Ubuntu 26.04 LTS ships with a modern
+# Linux kernel natively, providing out-of-the-box support for the B50 'xe' driver.
 
 # ==============================================================================
 # 1. Install Intel Compute Runtimes (Level Zero & OpenCL)
@@ -42,7 +42,7 @@ wget -O- https://apt.repos.intel.com/intel-gpg-keys/GPG-PUB-KEY-INTEL-SW-PRODUCT
 echo "deb [signed-by=/usr/share/keyrings/oneapi-archive-keyring.gpg] https://apt.repos.intel.com/oneapi all main" | tee /etc/apt/sources.list.d/oneAPI.list
 
 apt-get update
-apt-get install -y intel-cpp-essentials cmake pkg-config build-essential libssl-dev
+apt-get install -y intel-cpp-essentials intel-oneapi-dnnl intel-oneapi-dnnl-devel cmake pkg-config build-essential libssl-dev
 
 # ==============================================================================
 # 3. Clone the Repository
